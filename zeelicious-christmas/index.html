@@ -593,7 +593,7 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   // ---- Settings to fill in before going live ----
   const CONFIG = {
     paystackUrl: "",   // Paystack Payment Page link, e.g. https://paystack.com/pay/your-page
-    videoEmbed: ""     // e.g. https://www.youtube.com/embed/VIDEO_ID
+    videoEmbed: "https://www.youtube.com/embed/bruPm6Lb-8c?rel=0&playsinline=1&modestbranding=1"
   };
   if (CONFIG.paystackUrl) document.querySelectorAll("a.buy").forEach(a => { a.href = CONFIG.paystackUrl; });
   if (CONFIG.videoEmbed) {

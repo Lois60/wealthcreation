@@ -382,8 +382,24 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1455674609985023');
-fbq('track', 'PageView');
+(function () {
+  var PIXEL = '1455674609985023';
+  var TOKEN = 'EAGhLTJZB8D4EBTKZBirO3qIb4aCAJYp2fZAQhMWpSiKmIHQ22Q8IoxEGcRrgbIOxt9VgHaKLJsZAMln0Ps8XvcfFAssNPwMNMGFlQUe9Vp0g1De1cKZCUpjYDAtmqOGZAJ9w9rlrgnUeedR0dlLabq4aJCD4dTl0E3TRZAMiuxK9rdWKAv87eoWxyfRuKqD9wZDZD';
+  fbq('init', PIXEL);
+  function ck(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? m[1] : ''; }
+  // Each event goes through the browser pixel and the Conversions API with a shared event ID, so Meta counts it once
+  function track(name, data, id) {
+    id = id || (name + '.' + Date.now() + '.' + Math.random().toString(36).slice(2, 10));
+    fbq('track', name, data || {}, { eventID: id });
+    var user = { client_user_agent: navigator.userAgent }, fbp = ck('_fbp'), fbc = ck('_fbc');
+    if (fbp) user.fbp = fbp; if (fbc) user.fbc = fbc;
+    var body = JSON.stringify({ data: [{ event_name: name, event_time: Math.floor(Date.now() / 1000), event_id: id, action_source: 'website', event_source_url: location.href, user_data: user, custom_data: data || {} }] });
+    try { fetch('https://graph.facebook.com/v21.0/' + PIXEL + '/events?access_token=' + encodeURIComponent(TOKEN), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  setTimeout(function () {
+    track('PageView');
+  }, 600);
+})();
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"

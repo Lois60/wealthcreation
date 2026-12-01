@@ -146,7 +146,7 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   window.TY = {
     pdf: "winnies-christmas-sizzling-selections.pdf",   // the PDF file uploaded next to this page
     buyUrl: "/",                                          // where the "complete your purchase" button goes (the sales page)
-    metaPixelId: ""                                       // Meta Pixel ID for the Purchase event, when ready
+    metaPixelId: "1455674609985023"                       // Zeelicious Meta Pixel
   };
   // Payment reference from the checkout, used only to count each sale once in Meta.
   (function () {
@@ -154,6 +154,23 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
     var ok = /[?&](reference|trxref)=[^&]+/.test(q) || /[?&]preview=1/.test(q);
   })();
 </script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1455674609985023');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 
@@ -210,14 +227,16 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
 <script>
 (function () {
-  if (TY.metaPixelId && !document.documentElement.classList.contains("no-ref")) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    var ref = (location.search.match(/[?&](?:reference|trxref)=([^&]+)/) || [])[1] || "";
-    var key = "zee_xmas_purchase_" + (ref || "noid"), sent = false;
-    try { sent = localStorage.getItem(key) === "1"; } catch (e) {}
-    fbq("init", TY.metaPixelId); fbq("track", "PageView");
-    if (!sent) { fbq("track", "Purchase", { value: 11999, currency: "NGN", content_name: "Winnie's Christmas Sizzling Selections" }, ref ? { eventID: "paystack-" + ref } : {}); try { localStorage.setItem(key, "1"); } catch (e) {} }
-  }
+  // Purchase event, counted once per order (a refresh of this page does not count again)
+  if (!window.fbq) return;
+  var m = location.search.match(/[?&](?:reference|trxref|order|order_id|key)=([^&]+)/);
+  var ref = m ? decodeURIComponent(m[1]) : "";
+  var key = "zee_xmas_purchase_" + (ref || "visit"), sent = false;
+  var store = ref ? window.localStorage : window.sessionStorage;
+  try { sent = store.getItem(key) === "1"; } catch (e) {}
+  if (sent) return;
+  fbq("track", "Purchase", { value: 11999, currency: "NGN", content_name: "Winnie's Christmas Sizzling Selections", content_type: "product" }, ref ? { eventID: "zee-" + ref } : {});
+  try { store.setItem(key, "1"); } catch (e) {}
 })();
 </script>
 </body>

@@ -375,6 +375,14 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .gate body > *:not(.hero):not(script):not(noscript) { display: none !important; }
 .ungated body > *:not(.hero):not(script):not(noscript):not(.sticky) { animation: gate-in .8s ease both; }
 @keyframes gate-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* video: shows the video cover while loading, tap-for-sound label on top */
+.screen { background: #1d0a0d url("https://i.ytimg.com/vi/bruPm6Lb-8c/hqdefault.jpg") center / cover no-repeat; }
+.snd { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.snd span { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: var(--red); color: #fff; font-family: inherit; font-size: clamp(15px, 2.2vw, 19px); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 0 0 6px rgba(255,255,255,.22), 0 18px 40px -12px rgba(0,0,0,.6); animation: snd-pulse 1.8s ease-in-out infinite; }
+.snd svg { width: 22px; height: 22px; flex: none; }
+.snd.off { display: none; }
+@keyframes snd-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .snd span { animation: none; } }
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -434,7 +442,7 @@ src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"
     <p class="lede"><b>JUST RELEASED:</b> Nigerian food icon with over 1 million YouTube subscribers releases her private Christmas recipe collection. She says it reveals what you must change in your kitchen before December 25th to enjoy Christmas</p>
     <div class="video">
       <svg class="bow" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 35 C40 5 8 6 10 28 C12 46 40 44 60 35Z" fill="#C21F2A"/><path d="M60 35 C80 5 112 6 110 28 C108 46 80 44 60 35Z" fill="#C21F2A"/><path d="M60 35 C44 18 22 16 20 28" stroke="#9E1720" stroke-width="3" fill="none"/><path d="M60 35 C76 18 98 16 100 28" stroke="#9E1720" stroke-width="3" fill="none"/><path d="M56 38 L40 68 L50 64 L54 70 L60 42Z" fill="#9E1720"/><path d="M64 38 L80 68 L70 64 L66 70 L60 42Z" fill="#9E1720"/><rect x="51" y="27" width="18" height="17" rx="6" fill="#E23A45"/></svg>
-      <div class="frame"><div class="screen" id="screen"><div class="ph"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></div>Video goes here</div></div></div>
+      <div class="frame"><div class="screen" id="screen"><iframe id="vsl" src="https://www.youtube.com/embed/bruPm6Lb-8c?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1" title="Winnie's Christmas Sizzling Selections" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="snd" id="soundBtn" aria-label="Tap for sound"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tap for sound</span></button></div></div>
     </div>
     <div class="hero-cta">
       <a class="btn buy" href="https://zeeliciousfoods.com/checkout/?add-to-cart=19">Get My Copy Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -669,12 +677,10 @@ src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"
     videoEmbed: "https://www.youtube.com/embed/bruPm6Lb-8c?rel=0&playsinline=1&modestbranding=1"
   };
   if (CONFIG.paystackUrl) document.querySelectorAll("a.buy").forEach(a => { a.href = CONFIG.paystackUrl; });
-  if (CONFIG.videoEmbed) {
-    const f = document.createElement("iframe");
-    f.src = CONFIG.videoEmbed; f.title = "Winnie's Christmas Sizzling Selections";
-    f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media"; f.allowFullscreen = true;
-    const s = document.getElementById("screen"); s.innerHTML = ""; s.appendChild(f);
-  }
+  // Video autoplays muted; one tap turns the sound on and starts it from the beginning
+  const vsl = document.getElementById("vsl"), snd = document.getElementById("soundBtn");
+  const yt = (func, args) => { try { vsl.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: args || [] }), "*"); } catch (e) {} };
+  snd.addEventListener("click", () => { yt("unMute"); yt("setVolume", [100]); yt("seekTo", [0, true]); yt("playVideo"); snd.classList.add("off"); });
   const sticky = document.getElementById("sticky"), hero = document.querySelector(".hero"), promo = document.getElementById("promo");
   let pastHero = false, promoOn = false;
   const upd = () => sticky.classList.toggle("on", pastHero && !promoOn);

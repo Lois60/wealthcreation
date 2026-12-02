@@ -186,7 +186,7 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     var key = 'zee_xmas_purchase_' + (ref || 'visit'), store = ref ? window.localStorage : window.sessionStorage, sent = false;
     try { sent = store.getItem(key) === '1'; } catch (e) {}
     if (sent) return;
-    track('Purchase', { value: 11999, currency: 'NGN', content_name: "Winnie's Christmas Sizzling Selections", content_ids: ['105196'], content_type: 'product' }, ref ? 'zee-order-' + ref : '');
+    track('Purchase', { value: 11999, currency: 'NGN', content_name: "Winnie's Christmas Sizzling Selections", content_ids: ['19'], content_type: 'product' }, ref ? 'zee-order-' + ref : '');
     try { store.setItem(key, '1'); } catch (e) {}
   }, 600);
 })();

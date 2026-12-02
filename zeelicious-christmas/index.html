@@ -408,6 +408,16 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
     var body = JSON.stringify({ data: [{ event_name: name, event_time: Math.floor(Date.now() / 1000), event_id: id, action_source: 'website', event_source_url: location.href, user_data: user, custom_data: data || {} }] });
     try { fetch('https://graph.facebook.com/v21.0/' + PIXEL + '/events?access_token=' + encodeURIComponent(TOKEN), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {}); } catch (e) {}
   }
+  window.zeeTrack = track;
+  // InitiateCheckout when a buy button is tapped (sent before going to checkout)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.buy');
+    if (!a) return;
+    track('InitiateCheckout', { value: 11999, currency: 'NGN', content_name: "Winnie's Christmas Sizzling Selections", content_ids: ['19'], content_type: 'product', num_items: 1 });
+    if (e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    e.preventDefault();
+    setTimeout(function () { location.href = a.href; }, 350);
+  });
   setTimeout(function () {
     track('PageView');
   }, 600);
@@ -445,7 +455,7 @@ src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"
       <div class="frame"><div class="screen" id="screen"><iframe id="vsl" src="https://www.youtube.com/embed/bruPm6Lb-8c?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1" title="Winnie's Christmas Sizzling Selections" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="snd" id="soundBtn" aria-label="Tap for sound"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tap for sound</span></button></div></div>
     </div>
     <div class="hero-cta">
-      <a class="btn buy" href="https://zeeliciousfoods.com/checkout/?add-to-cart=19">Get My Copy Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn buy" href="https://zeeliciousfoods.com/index.php/checkout/?add-to-cart=19">Get My Copy Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment with Paystack</p>
     </div>
   </div>
@@ -626,7 +636,7 @@ src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"
       <p class="was">The original price today is <s>₦50,000</s></p>
       <p class="deadline">But if you get it before December 1st you can get it today for just:</p>
       <p class="now">₦11,999</p>
-      <a class="btn block buy" href="https://zeeliciousfoods.com/checkout/?add-to-cart=19">Yes, I Want A Healthy, Delicious Christmas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn block buy" href="https://zeeliciousfoods.com/index.php/checkout/?add-to-cart=19">Yes, I Want A Healthy, Delicious Christmas<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment with Paystack. Instant download after payment.</p>
     </div>
   </div>
@@ -653,7 +663,7 @@ src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"
         <p class="fp-now">₦11,999</p>
         <p class="fp-was">Instead of <s>₦50,000</s></p>
       </div>
-      <a class="btn gold buy" href="https://zeeliciousfoods.com/checkout/?add-to-cart=19">I Want My Copy Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn gold buy" href="https://zeeliciousfoods.com/index.php/checkout/?add-to-cart=19">I Want My Copy Now<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <p class="secure" style="color:rgba(255,255,255,.65)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure payment with Paystack</p>
     </div>
   </div>
@@ -666,14 +676,14 @@ src="https://www.facebook.com/tr?id=1455674609985023&ev=PageView&noscript=1"
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="t"><span>Christmas promo</span>Now ₦11,999</div>
-  <a class="btn buy" href="https://zeeliciousfoods.com/checkout/?add-to-cart=19" tabindex="-1">Get My Copy</a>
+  <a class="btn buy" href="https://zeeliciousfoods.com/index.php/checkout/?add-to-cart=19" tabindex="-1">Get My Copy</a>
 </div>
 
 <script>
 (() => {
   // ---- Settings to fill in before going live ----
   const CONFIG = {
-    paystackUrl: "https://zeeliciousfoods.com/checkout/?add-to-cart=19",   // checkout link for every buy button
+    paystackUrl: "https://zeeliciousfoods.com/index.php/checkout/?add-to-cart=19",   // checkout link for every buy button
     videoEmbed: "https://www.youtube.com/embed/bruPm6Lb-8c?rel=0&playsinline=1&modestbranding=1"
   };
   if (CONFIG.paystackUrl) document.querySelectorAll("a.buy").forEach(a => { a.href = CONFIG.paystackUrl; });
